@@ -1,0 +1,34 @@
+# Isaac Sim データ生成用設定ファイル
+
+environment:
+  # シミュレーションで使用する3D環境のUSDファイルへのパス
+  # NVIDIA Omniverse Nucleusサーバー上のパス、またはローカルファイルパスを指定できます
+  # 例: "omniverse://localhost/NVIDIA/Assets/Isaac/2023.1.1/Isaac/Environments/Simple_Warehouse/warehouse.usd"
+  usd_path: "omniverse://localhost/NVIDIA/Assets/Isaac/2023.1.1/Isaac/Environments/Simple_Warehouse/warehouse_multiple_shelves.usd"
+
+robot:
+  # シミュレーションで使用するロボットのUSDファイルへのパス
+  # 例: "omniverse://localhost/NVIDIA/Assets/Isaac/2023.1.1/Isaac/Robots/Carter/carter_v2.usd"
+  usd_path: "omniverse://localhost/NVIDIA/Assets/Isaac/2023.1.1/Isaac/Robots/Carter/carter_v2.usd"
+
+  # ステージ上でのロボットのプライムパス
+  prim_path: "/World/carter_v2"
+
+  camera:
+    # カメラをアタッチするロボットのリンク名
+    parent_link: "/chassis_link"
+
+    # アタッチするリンクからの相対的なカメラの位置 (x, y, z) [メートル]
+    position: [0.5, 0.0, 0.5]
+
+output:
+  # 生成されたデータを保存するディレクトリ
+  # このパスは Isaac Sim を実行しているコンテナ内からアクセス可能である必要があります
+  directory: "/workspace/output/isaac_sim_data"
+
+trajectory:
+  # ロボットの動きを定義する軌道データファイルへのパス
+  # CSV形式などを想定: frame, x, y, z, qx, qy, qz, qw
+  # このスクリプトのデモでは、このファイルはまだ直接使用されませんが、
+  # 実際の運用ではこのパスから軌道を読み込むように拡張することを推奨します。
+  path: "/workspace/data/trajectory.csv"
